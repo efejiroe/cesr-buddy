@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "CESR Buddy",
+  "version": "0.0.1",
+  "description": "Capture FourteenFish learning outcomes for your GMC Portfolio Pathway submission.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": ["https://www.fourteenfish.com/*"],
+  "background": {
+    "service_worker": "src/background.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.fourteenfish.com/*"],
+      "js": ["src/content.ts"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "CESR Buddy"
+  }
+}
